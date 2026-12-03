@@ -21,10 +21,11 @@ conflicted::conflicts_prefer(dplyr::group_by)
 
 # Data Import -------------------------------------------------------------
 
-fishmeta <- metafish("Data/Fish Count Data_11_2.xlsx")
-video <- VideoDataCleaning_time("Data/Fish Count Data_11_2.xlsx", fishmeta)
-clipboard <- ClipboardDataCleaning("Data/Fish Count Data_11_2.xlsx", video)
-SiteMetadata <- read_xlsx("Data/Fish Count Data_11_2.xlsx", sheet = "SiteMetadata")
+fishmeta <- metafish("Data/Fish Count Data_11_24_26.xlsx")
+video <- VideoDataCleaning_time("Data/Fish Count Data_11_24_26.xlsx", fishmeta)
+clipboard <- ClipboardDataCleaning("Data/Fish Count Data_11_24_26.xlsx", video)
+SiteMetadata <- read_xlsx("Data/Fish Count Data_11_24_26.xlsx", sheet = "SiteMetadata") |> 
+  filter(Code != "GKT")
 
 
 
@@ -32,7 +33,7 @@ SiteMetadata <- read_xlsx("Data/Fish Count Data_11_2.xlsx", sheet = "SiteMetadat
 
 trophic_abundance <- abundance_df(clipboard, video, TransectID, SurveyLocation, C_D_R, TrophicLevel, TotalDuration_min) |> 
   mutate(
-    abund_per_min = abund_per_min/TotalDuration_min
+    abund_per_min = total_abundance/TotalDuration_min
   )
 
 # Site (factor), transect ID (unique identifier), CDR (factor), aggregate to trophic group richness (number), total abundance per trophic group (number)
@@ -44,7 +45,43 @@ comp_trophic_abundance <- trophic_abundance |>
   ungroup()
 
 # Graphs ------------------------------------------------------------------
+trophic_abund_graphs_site_loop(comp_trophic_abundance, total_abundance, 2, "trophic richness", "trophic abundance")
 trophic_abund_graphs_site_loop(comp_trophic_abundance, abund_per_min, 2, "trophic richness", "trophic abundance")
+
+ggplot(comp_trophic_abundance, aes(C_D_R, total_abundance, fill = C_D_R)) + 
+  facet_wrap(~TrophicLevel, scales = "free")+
+  geom_boxplot() +
+  # geom_text(aes(label = Richness),
+  #           position = position_dodge(width = 0.9),
+  #           vjust = 0,
+  #           color = "black",
+  #           size = 4)+
+  scale_fill_discrete(
+    labels = c(
+      "herb" = "Herbivore",
+      "inv" = "Invertivores",
+      "pisc" = "Piscivores",
+      "plank" = "Planktivore"), name  = "Trophic Level")+
+  scale_x_discrete(
+    labels = c(
+      "C" = "Clipboard",
+      "D" = "Diver",
+      "R" = "Rangerbot"))+
+  scale_y_continuous(breaks = scales::breaks_width(50))+
+  labs(
+    x = "Survey Method",
+    y = "Total Trophic Abundance",
+    title = site)+
+  theme_minimal()+
+  theme(
+    axis.text.x = element_text(size = 12),
+    strip.text = element_text( size = 12),
+    axis.text.y = element_text(size = 12),
+    axis.title = element_text(size = 15),
+    plot.caption = element_text(size = 10),
+    plot.title = element_text(size = 20)
+  )
+
 
 # Regression ------------------------------------------------------
 

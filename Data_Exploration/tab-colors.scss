@@ -63,3 +63,40 @@
 .quarto-dark .navbar {
   border-color: #00bc8c !important;
 }
+
+/* DARK MODE - DATATABLES */
+.quarto-dark {
+
+  /* Table text */
+  table.dataTable,
+  table.dataTable thead th,
+  table.dataTable tbody td,
+  table.dataTable tfoot th {
+    color: white !important;
+  }
+
+  /* Search and length controls */
+  .dataTables_wrapper,
+  .dataTables_wrapper label,
+  .dataTables_wrapper .dataTables_info {
+    color: white !important;
+  }
+
+  .dataTables_wrapper input,
+  .dataTables_wrapper select {
+    color: white !important;
+    background-color: #303030 !important;
+    border: 1px solid #666 !important;
+  }
+
+  /* Pagination */
+  .dataTables_wrapper .paginate_button {
+    color: white !important;
+  }
+
+  .dataTables_wrapper .paginate_button.current {
+    color: white !important;
+    background: #00bc8c !important;
+    border-color: #00bc8c !important;
+  }
+}

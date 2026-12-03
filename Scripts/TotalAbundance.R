@@ -10,6 +10,7 @@ library(stringr)
 library(performance)
 library(dplyr) 
 library(lme4)
+library(patchwork)
 
 source("Scripts/cleaning_functions.R")
 source("Scripts/Functions.R")
